@@ -27,7 +27,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir project
-          unzip -q TianxueEnglishAssistant_Video_0.2.0.zip -d project
+          unzip -q TianxueEnglishAssistant_Video_0.3.0.zip -d project
 
       - name: Fix JVM target compatibility
         run: |
