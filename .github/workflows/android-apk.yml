@@ -27,7 +27,12 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir project
-          unzip -q TianxueEnglishAssistant_CloudBuild.zip -d project
+          unzip -q TianxueEnglishAssistant_CloudBuild-1.zip -d project
+
+      - name: Fix JVM target compatibility
+        run: |
+          sed -i '/compileOptions[[:space:]]*{/a\        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17' project/app/build.gradle.kts
+          sed -i '/kotlinOptions[[:space:]]*{/a\        jvmTarget = "17"' project/app/build.gradle.kts
 
       - name: Build APK
         run: gradle -p project :app:assembleDebug
